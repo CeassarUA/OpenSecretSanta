@@ -73,8 +73,8 @@ class SendLetterViewModel(
         if (editor.saving) return null
         val title = editor.title.trim()
         val text = editor.text.trim()
-        val titleError = fieldProblem("Title", title, LetterLimits.MAX_TITLE_LENGTH)
-        val textError = fieldProblem("Description", text, LetterLimits.MAX_TEXT_LENGTH)
+        val titleError = fieldProblem(Strings.LETTER_TITLE_LABEL, title, LetterLimits.MAX_TITLE_LENGTH)
+        val textError = fieldProblem(Strings.LETTER_TEXT_LABEL, text, LetterLimits.MAX_TEXT_LENGTH)
         if (titleError != null || textError != null) {
             updateEditor { it.copy(titleError = titleError, textError = textError) }
             return null

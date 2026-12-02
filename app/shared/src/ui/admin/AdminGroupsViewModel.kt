@@ -25,7 +25,7 @@ data class DuplicateUi(val group: AdminGroup, val busy: Boolean = false, val err
     val copyName: String get() = copyName(group.name)
 }
 
-private const val COPY_PREFIX = "Copy of "
+private const val COPY_PREFIX = "Копія "
 
 /** "Copy of <name>", cut with an ellipsis when that would be longer than a group name may be. */
 fun copyName(name: String): String {

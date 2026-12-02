@@ -6,7 +6,7 @@
 
 services:
   server:
-    image: ghcr.io/usuallycoding/opensecretsanta-server:${IMAGE_TAG:-latest}
+    image: ceassar/opensecretsanta-server:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: server/Dockerfile
@@ -36,7 +36,7 @@ services:
       - ${DOWNLOADS_HOST_DIR:-./downloads}:/downloads:ro
 
   web:
-    image: ghcr.io/usuallycoding/opensecretsanta-web:${IMAGE_TAG:-latest}
+    image: ceassar/opensecretsanta-web:${IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: app/webApp/Dockerfile

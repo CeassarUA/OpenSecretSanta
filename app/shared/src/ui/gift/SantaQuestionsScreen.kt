@@ -56,7 +56,7 @@ fun SantaQuestionsSection(viewModel: SantaQuestionsViewModel) {
                     QuestionCard(question, needsAnswer = loaded.canAnswer && question.answer == null, action = if (loaded.canAnswer) {
                         {
                             TextButton(onClick = { viewModel.openAnswer(question.number) }) {
-                                Text(if (question.answer == null) Strings.ANSWER else Strings.CHANGE_ANSWER)
+                                Text(if (question.answer == null) Strings.ANSWER_ACTION else Strings.CHANGE_ANSWER)
                             }
                         }
                     } else {
@@ -67,6 +67,6 @@ fun SantaQuestionsSection(viewModel: SantaQuestionsViewModel) {
         }
     }
     ui.editor?.let { editor ->
-        TextSheet(Strings.ANSWER, Strings.YOUR_ANSWER, editor, viewModel::edit, onSave = { viewModel.save() }, onDismiss = viewModel::dismissEditor)
+        TextSheet(Strings.ANSWER_ACTION, Strings.YOUR_ANSWER, editor, viewModel::edit, onSave = { viewModel.save() }, onDismiss = viewModel::dismissEditor)
     }
 }

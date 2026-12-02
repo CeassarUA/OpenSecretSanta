@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/OpenSecretSanta.iml" filepath="$PROJECT_DIR$/.idea/OpenSecretSanta.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/OpenSecretSanta.iosApp.iml" filepath="$PROJECT_DIR$/.idea/OpenSecretSanta.iosApp.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/module.iml" filepath="$PROJECT_DIR$/.idea/module.iml" />
     </modules>
   </component>
 </project>

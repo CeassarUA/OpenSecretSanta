@@ -14,7 +14,7 @@ import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
 
-private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+private val MONTHS = listOf("січ.", "лют.", "бер.", "квіт.", "трав.", "черв.", "лип.", "серп.", "вер.", "жовт.", "лист.", "груд.")
 private val DATE = Regex("(\\d{4})-(\\d{2})-(\\d{2})")
 private val TIME = Regex("(\\d{1,2}):(\\d{2})(?::\\d{2}(?:\\.\\d+)?)?")
 
@@ -47,6 +47,7 @@ fun groupStateInfo(state: String): GroupStateInfo = when (state.lowercase()) {
     "pending" -> GroupStateInfo(Strings.STATE_PENDING, Strings.STATE_PENDING_NOTE)
     "active" -> GroupStateInfo(Strings.STATE_ACTIVE, Strings.STATE_ACTIVE_NOTE)
     "archived" -> GroupStateInfo(Strings.STATE_ARCHIVED, Strings.STATE_ARCHIVED_NOTE)
+    "draft" -> GroupStateInfo(Strings.ADMIN_STATE_DRAFT, note = null)
     else -> GroupStateInfo(state.replaceFirstChar { it.uppercase() }, note = null)
 }
 

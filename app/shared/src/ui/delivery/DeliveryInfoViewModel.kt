@@ -44,11 +44,11 @@ data class DeliveryForm(
 
 /** The five fields; all but the delivery information are [required] to save. [shownLabel] marks a required one with a `*`. */
 enum class DeliveryField(val key: String, val label: String, val required: Boolean) {
-    FullName("fullName", "Full name", true),
-    Email("email", "Email", true),
-    Phone("phone", "Phone", true),
-    Address("address", "Address", true),
-    DeliveryInfo("deliveryInfo", "Delivery information", false);
+    FullName("fullName", "Повне ім’я", true),
+    Email("email", "Електронна пошта", true),
+    Phone("phone", "Телефон", true),
+    Address("address", "Адреса", true),
+    DeliveryInfo("deliveryInfo", "Інформація для доставки", false);
 
     val shownLabel: String get() = if (required) "$label *" else label
 }
@@ -82,7 +82,7 @@ private fun fieldOf(key: String?): DeliveryField? = DeliveryField.entries.firstO
 
 /** The server and `DeliveryInfo.of` name the field in their messages; the person should see its label instead. */
 private fun friendly(field: DeliveryField, message: String): String =
-    if ("at most" in message) "${field.label} must be at most ${DeliveryInfo.MAX_LENGTH} characters long." else message
+    if ("at most" in message) Strings.fieldTooLong(field.label, DeliveryInfo.MAX_LENGTH) else message
 
 /** The page for one group's delivery info: what the person tells that group about where and how a gift can reach them. */
 class DeliveryInfoViewModel(
